@@ -1,0 +1,367 @@
+{
+"1": {
+"c": "House Sparrow",
+"g": "avian",
+"s": "Passer domesticus"
+},
+"100": {
+"c": "Canada Goose",
+"g": "avian",
+"s": "Branta canadensis"
+},
+"103": {
+"c": "Eurasian Collared-Dove",
+"g": "avian",
+"s": "Streptopelia decaocto"
+},
+"1063": {
+"c": "Say's Phoebe",
+"g": "avian",
+"s": "Sayornis saya"
+},
+"108": {
+"c": "American Crow",
+"g": "avian",
+"s": "Corvus brachyrhynchos"
+},
+"1120": {
+"c": "Dunlin",
+"g": "avian",
+"s": "Calidris alpina"
+},
+"1209": {
+"c": "Western Grebe",
+"g": "avian",
+"s": "Aechmophorus occidentalis"
+},
+"1288": {
+"c": "American Pipit",
+"g": "avian",
+"s": "Anthus rubescens"
+},
+"130": {
+"c": "Mallard",
+"g": "avian",
+"s": "Anas platyrhynchos"
+},
+"134": {
+"c": "House Finch",
+"g": "avian",
+"s": "Haemorhous mexicanus"
+},
+"1580": {
+"c": "Northern Harrier",
+"g": "avian",
+"s": "Circus hudsonius"
+},
+"16": {
+"c": "White-crowned Sparrow",
+"g": "avian",
+"s": "Zonotrichia leucophrys"
+},
+"161": {
+"c": "Golden-crowned Sparrow",
+"g": "avian",
+"s": "Zonotrichia atricapilla"
+},
+"165": {
+"c": "Greater Yellowlegs",
+"g": "avian",
+"s": "Tringa melanoleuca"
+},
+"167": {
+"c": "Red-breasted Nuthatch",
+"g": "avian",
+"s": "Sitta canadensis"
+},
+"169": {
+"c": "Herring Gull",
+"g": "avian",
+"s": "Larus argentatus"
+},
+"17288": {
+"c": "Big Brown Bat",
+"g": "bat",
+"s": "Eptesicus fuscus"
+},
+"17327": {
+"c": "Mexican Free-tailed Bat",
+"g": "bat",
+"s": "Tadarida brasiliensis"
+},
+"17656": {
+"c": "Free-tailed Bats",
+"g": "bat",
+"s": "Molossidae"
+},
+"17662": {
+"c": "Vesper Bats",
+"g": "bat",
+"s": "Vespertilionidae"
+},
+"17693": {
+"c": "Myotis Bats",
+"g": "bat",
+"s": "Myotis"
+},
+"1803": {
+"c": "Brewer's Blackbird",
+"g": "avian",
+"s": "Euphagus cyanocephalus"
+},
+"183": {
+"c": "Steller's Jay",
+"g": "avian",
+"s": "Cyanocitta stelleri"
+},
+"194": {
+"c": "Great Horned Owl",
+"g": "avian",
+"s": "Bubo virginianus"
+},
+"2050": {
+"c": "Western Gull",
+"g": "avian",
+"s": "Larus occidentalis"
+},
+"2057": {
+"c": "Orange-crowned Warbler",
+"g": "avian",
+"s": "Leiothlypis celata"
+},
+"2088": {
+"c": "Long-billed Dowitcher",
+"g": "avian",
+"s": "Limnodromus scolopaceus"
+},
+"209": {
+"c": "Belted Kingfisher",
+"g": "avian",
+"s": "Megaceryle alcyon"
+},
+"210": {
+"c": "California Scrub-Jay",
+"g": "avian",
+"s": "Aphelocoma californica"
+},
+"24": {
+"c": "Downy Woodpecker",
+"g": "avian",
+"s": "Dryobates pubescens"
+},
+"264": {
+"c": "Red-shouldered Hawk",
+"g": "avian",
+"s": "Buteo lineatus"
+},
+"268": {
+"c": "Killdeer",
+"g": "avian",
+"s": "Charadrius vociferus"
+},
+"2713": {
+"c": "Townsend's Warbler",
+"g": "avian",
+"s": "Setophaga townsendi"
+},
+"286": {
+"c": "Oak Titmouse",
+"g": "avian",
+"s": "Baeolophus inornatus"
+},
+"305": {
+"c": "Chestnut-backed Chickadee",
+"g": "avian",
+"s": "Poecile rufescens"
+},
+"316": {
+"c": "Dark-eyed Junco",
+"g": "avian",
+"s": "Junco hyemalis"
+},
+"323": {
+"c": "Common Yellowthroat",
+"g": "avian",
+"s": "Geothlypis trichas"
+},
+"344": {
+"c": "Cooper's Hawk",
+"g": "avian",
+"s": "Accipiter cooperii"
+},
+"365": {
+"c": "Bewick's Wren",
+"g": "avian",
+"s": "Thryomanes bewickii"
+},
+"374": {
+"c": "Mourning Dove",
+"g": "avian",
+"s": "Zenaida macroura"
+},
+"375": {
+"c": "Osprey",
+"g": "avian",
+"s": "Pandion haliaetus"
+},
+"3925": {
+"c": "Ruby-crowned Kinglet",
+"g": "avian",
+"s": "Corthylio calendula"
+},
+"397": {
+"c": "Barn Swallow",
+"g": "avian",
+"s": "Hirundo rustica"
+},
+"401": {
+"c": "Black-bellied Plover",
+"g": "avian",
+"s": "Pluvialis squatarola"
+},
+"402": {
+"c": "Yellow-rumped Warbler",
+"g": "avian",
+"s": "Setophaga coronata"
+},
+"408": {
+"c": "American Goldfinch",
+"g": "avian",
+"s": "Spinus tristis"
+},
+"414": {
+"c": "Anna's Hummingbird",
+"g": "avian",
+"s": "Calypte anna"
+},
+"426": {
+"c": "Black Phoebe",
+"g": "avian",
+"s": "Sayornis nigricans"
+},
+"483": {
+"c": "Pine Siskin",
+"g": "avian",
+"s": "Spinus pinus"
+},
+"528": {
+"c": "Green-winged Teal",
+"g": "avian",
+"s": "Anas crecca"
+},
+"53": {
+"c": "European Starling",
+"g": "avian",
+"s": "Sturnus vulgaris"
+},
+"530": {
+"c": "Caspian Tern",
+"g": "avian",
+"s": "Hydroprogne caspia"
+},
+"549": {
+"c": "Savannah Sparrow",
+"g": "avian",
+"s": "Passerculus sandwichensis"
+},
+"552": {
+"c": "Pygmy Nuthatch",
+"g": "avian",
+"s": "Sitta pygmaea"
+},
+"568": {
+"c": "Western Meadowlark",
+"g": "avian",
+"s": "Sturnella neglecta"
+},
+"577": {
+"c": "Nuttall's Woodpecker",
+"g": "avian",
+"s": "Dryobates nuttallii"
+},
+"583": {
+"c": "Hermit Thrush",
+"g": "avian",
+"s": "Catharus guttatus"
+},
+"605": {
+"c": "Sharp-shinned Hawk",
+"g": "avian",
+"s": "Accipiter striatus"
+},
+"611": {
+"c": "Ring-billed Gull",
+"g": "avian",
+"s": "Larus delawarensis"
+},
+"631": {
+"c": "Cassin's Kingbird",
+"g": "avian",
+"s": "Tyrannus vociferans"
+},
+"639": {
+"c": "Lesser Goldfinch",
+"g": "avian",
+"s": "Spinus psaltria"
+},
+"65": {
+"c": "Northern Flicker",
+"g": "avian",
+"s": "Colaptes auratus"
+},
+"656": {
+"c": "Whimbrel",
+"g": "avian",
+"s": "Numenius phaeopus"
+},
+"667": {
+"c": "Great Blue Heron",
+"g": "avian",
+"s": "Ardea herodias"
+},
+"695": {
+"c": "Marsh Wren",
+"g": "avian",
+"s": "Cistothorus palustris"
+},
+"699": {
+"c": "American Kestrel",
+"g": "avian",
+"s": "Falco sparverius"
+},
+"72": {
+"c": "Cedar Waxwing",
+"g": "avian",
+"s": "Bombycilla cedrorum"
+},
+"743": {
+"c": "Tree Swallow",
+"g": "avian",
+"s": "Tachycineta bicolor"
+},
+"75": {
+"c": "Common Raven",
+"g": "avian",
+"s": "Corvus corax"
+},
+"78": {
+"c": "Bushtit",
+"g": "avian",
+"s": "Psaltriparus minimus"
+},
+"805": {
+"c": "Wrentit",
+"g": "avian",
+"s": "Chamaea fasciata"
+},
+"92": {
+"c": "Purple Finch",
+"g": "avian",
+"s": "Haemorhous purpureus"
+},
+"965": {
+"c": "Western Bluebird",
+"g": "avian",
+"s": "Sialia mexicana"
+}
+}
