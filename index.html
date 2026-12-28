@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<!-- BirdWeather PUC dashboard. Version 1.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bird station</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,400&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#161B36;--lift:#1E2445;--line:#333B63;--ink:#EFECF7;--soft:#B4B8D6;--night:#6F80E8;--dusk:#D4587F;--day:#C98A1E;--glow:#FFD58A;
+ --serif:"Alegreya",Georgia,serif;--sans:"Alegreya Sans","Gill Sans","Trebuchet MS",sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:400 17px/1.5 var(--sans);-webkit-text-size-adjust:100%}
+body{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.3rem,7vw,4rem)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem)}
+h3{font-size:1.2rem}
+p{margin:.5rem 0;max-width:66ch}
+.soft{color:var(--soft)}
+header.wrap{padding-top:36px}
+section{padding:44px 0 0}
+section>.lead{color:var(--soft);margin-bottom:18px}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);margin-top:18px}
+#bar .wrap{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:end;padding-top:10px;padding-bottom:10px}
+#bar label{display:grid;font-size:.85rem;color:var(--soft);min-width:0}
+select,input,button{font:500 1rem var(--sans);color:var(--ink);background:var(--lift);border:1px solid var(--line);border-radius:4px;height:40px;padding:0 10px;max-width:100%;color-scheme:dark}
+button{cursor:pointer}button:hover{border-color:var(--soft)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+.custom{display:contents}.custom[hidden]{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 48px;align-items:center;padding-top:28px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin:18px 0 0}
+.facts div{border-top:1px solid var(--line);padding-top:8px}
+.facts dt{color:var(--soft);font-size:.95rem}.facts dd{margin:0;font:700 1.55rem/1.15 var(--serif);overflow-wrap:anywhere}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;color:var(--soft);font-size:.95rem;margin:8px 0}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ramp{width:90px!important;background:linear-gradient(90deg,#4A4460,#9A7250,#D9A45B,#FFE3AE)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:var(--sans);fill:var(--soft);font-size:13px}
+canvas{display:block;width:100%}
+.note{font-size:.95rem;color:var(--soft)}
+ul.find{list-style:none;padding:0;margin:14px 0 0;columns:2;column-gap:48px}
+ul.find li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line)}
+.sp{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,2fr) 5.2em 5em 5.4em minmax(0,1.7fr);gap:4px 18px;align-items:center;padding:8px 0;border-top:1px solid var(--line);width:100%;text-align:left}
+.sp.h{color:var(--soft);font-size:.95rem;border:0}
+button.sp{padding:8px 0;background:none;border-width:1px 0 0;border-radius:0;height:auto;font-weight:400}
+button.sp:hover,button.sp[aria-pressed=true]{background:var(--lift)}
+.sp .n{font:700 1.1rem/1.15 var(--serif);display:block}
+.sp em{font:italic 400 .98rem/1.2 var(--serif);color:var(--soft)}
+.sp .bar{height:10px;border-radius:0 4px 4px 0;background:var(--glow);min-width:2px}
+.num{font-variant-numeric:tabular-nums}
+.flag{color:var(--ink);font-size:.85rem;border:1px solid var(--soft);border-radius:3px;padding:0 5px;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px 48px}
+.env{display:grid;grid-template-columns:1.7fr 1fr;gap:4px 48px;border-top:1px solid var(--line);padding:16px 0 20px}
+.env h3{grid-column:1/-1}
+.actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.scroll{overflow-x:auto}
+#tip{position:fixed;z-index:9;pointer-events:none;background:#0C1028;border:1px solid var(--soft);border-radius:4px;padding:6px 10px;font-size:.95rem;line-height:1.3;max-width:240px;white-space:pre-line}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:18px 0 50px;color:var(--soft);font-size:.95rem}
+#msg{padding:60px 0}
+.sim{background:var(--glow);color:#161B36;font-weight:700;padding:8px 20px;text-align:center}
+@media(max-width:760px){
+ .hero,.two,.env{grid-template-columns:minmax(0,1fr)}ul.find{columns:1}
+ #bar{position:static}#bar label{flex:1 1 140px}#bar select,#bar input{width:100%}
+ .sp{grid-template-columns:minmax(0,1fr) auto}.sp.h{display:none}.sp .bw{grid-column:1/-1;grid-row:2}
+ .sp .c3{grid-column:2;grid-row:1;text-align:right}.sp .c4,.sp .c5{font-size:.95rem;color:var(--soft)}.sp .c5{text-align:right}.sp .c6{display:none}
+ .sp .c4::before{content:"Heard on "}.sp .c4::after{content:" of days"}.sp .c5::before{content:"Peak "}
+}
+</style>
+</head>
+<body>
+<div id="simbar"></div>
+<div class="wrap" id="msg"><p>Loading station data.</p></div>
+<div id="app" hidden>
+<header class="wrap"><h1 id="title"></h1><p class="soft" id="sub"></p></header>
+<div id="bar"><div class="wrap">
+ <label>Dates<select id="range"><option value="0">All data</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 365 days</option><option value="c">Choose dates</option></select></label>
+ <span class="custom" id="custom" hidden><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label></span>
+ <label>Species<select id="species"></select></label>
+ <label>Minimum confidence<select id="conf"><option value="0">Any</option><option value="10">50%</option><option value="13">65%</option><option value="15">75%</option><option value="17">85%</option><option value="19">95%</option></select></label>
+ <label>Temperature<select id="unit"><option>°F</option><option>°C</option></select></label>
+</div></div>
+<main class="wrap" id="main">
+ <div class="hero"><div><div id="clock"></div>
+  <div class="key"><span><i style="background:var(--night)"></i>Night</span><span><i style="background:var(--dusk)"></i>Within an hour of sunrise or sunset</span><span><i style="background:var(--day)"></i>Day</span></div></div>
+  <div><h2 id="headline"></h2><dl class="facts" id="facts"></dl></div></div>
+ <section><h2>What stands out</h2><ul class="find" id="find"></ul></section>
+ <section><h2>Every day, hour by hour</h2><p class="lead">Each column is a day, from midnight at the bottom to midnight at the top. Pale lines mark sunrise and sunset.</p>
+  <canvas id="heat" role="img" aria-label="Detections by date and time of day"></canvas>
+  <div class="key"><span><i class="ramp"></i>Fewer to more detections per half hour</span><span><i style="background:repeating-linear-gradient(45deg,#4A5180 0 2px,#161B36 2px 5px)"></i>No recording</span></div></section>
+ <section><h2>Species</h2><p class="lead">Ranked by detections. A detection is one identified call or song, so these counts show how vocal a species was, not how many birds there were. Select a species to see the whole page for it alone.</p>
+  <div class="sp h"><span>Species</span><span>Share of all detections</span><span>Detections</span><span>Days heard</span><span>Peak time</span><span>Midnight to midnight</span></div>
+  <div id="list"></div><div class="actions"><button id="more"></button><button id="csv">Download species table</button></div></section>
+ <section><h2>Peaks and unusual days</h2><p class="lead" id="spikeText"></p><div id="daily"></div></section>
+ <section><h2>When the morning starts</h2><p class="lead" id="dawnText"></p><div id="dawn"></div></section>
+ <section><h2>Who is here, week by week</h2><p class="lead">The 20 most detected species. Brightness is each species against its own busiest week, so quiet species show up as clearly as loud ones. Blank means not detected.</p><div class="scroll" id="weeks"></div></section>
+ <section><h2>The community</h2><p class="lead">These charts cover all species, whatever species is selected above.</p>
+  <div class="two"><div><h3>Species heard each day</h3><div id="rich"></div></div><div><h3>Species found so far</h3><div id="accum"></div></div>
+  <div><h3>Evenness of the daily mix</h3><div id="shan"></div><p class="note">Effective number of species (exponent of Shannon diversity). Low values mean a few species did most of the calling.</p></div>
+  <div><h3>Identification confidence</h3><div id="confh"></div><p class="note" id="confn"></p></div></div></section>
+ <section id="envs"><h2>Conditions and bird activity</h2><p class="lead">Each condition has two charts. The first shows its daily average with the daily range behind it. The second shows bird activity from low to high values of that condition. Activity is compared with the same hour on nearby days, so 1.0 is normal for that time and season. Bars show one standard error.</p><div id="env"></div>
+  <p class="note">These are associations, not causes. With this many comparisons, one or two may look real by chance. Loud conditions can also hide calls from the microphones. The sensors sit inside the unit, so sun on the case can raise the temperature reading.</p></section>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+</div>
+<div id="tip" hidden></div>
+<script>
+"use strict";
+const $=i=>document.getElementById(i),NS="http://www.w3.org/2000/svg";
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const f0=n=>Math.round(n).toLocaleString("en-US"),f1=n=>n.toFixed(1),pct=x=>x>0&&x<.01?"<1%":Math.round(x*100)+"%";
+const sum=a=>a.reduce((x,y)=>x+y,0),mean=a=>a.length?sum(a)/a.length:NaN;
+const quant=(a,q)=>{if(!a.length)return NaN;const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*q,l=Math.floor(i);return s[l]+(s[Math.ceil(i)]-s[l])*(i-l)},med=a=>quant(a,.5);
+const time=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60);return (h%12||12)+":"+String(m%60).padStart(2,"0")+(h<12?" am":" pm")};
+const dt=s=>new Date(s+"T12:00:00Z"),fmt=(s,o)=>dt(s).toLocaleDateString("en-US",{timeZone:"UTC",...o});
+const day=s=>fmt(s,{month:"short",day:"numeric"}),dayY=s=>fmt(s,{month:"short",day:"numeric",year:"numeric"});
+const NIGHT="#6F80E8",DUSK="#D4587F",DAY="#C98A1E",GLOW="#FFD58A",STOPS=[[74,68,96],[154,114,80],[217,164,91],[255,227,174]];
+const ramp=t=>{t=Math.max(0,Math.min(1,t))*3;const i=Math.min(2,Math.floor(t)),k=t-i;return "rgb("+STOPS[i].map((v,j)=>Math.round(v+(STOPS[i+1][j]-v)*k))+")"};
+const ENV={temperature:["Temperature","°"],humidity:["Humidity","%"],pressure:["Air pressure"," hPa"],light:["Light",""],sound:["Sound level"," dB"],aqi:["Air quality index",""],eco2:["CO₂ estimate"," ppm"],voc:["Volatile compounds",""]};
+let D,N,S={a:0,b:0,conf:0,sp:-1,unit:"°F",all:false},A;
+
+function slotPhase(m,d){const s=D.sun[d]||[360,1080];if(Math.abs(m-s[0])<=60||Math.abs(m-s[1])<=60)return 1;return m>s[0]&&m<s[1]?2:0}
+
+function compute(){
+ const n=S.b-S.a+1,K=D.species.length,R=D.rows;
+ const a={n,day:new Float64Array(n),dayAll:new Float64Array(n),half:new Float64Array(48),grid:new Float64Array(n*48),hour:new Float64Array(n*24),
+  sp:Array.from({length:K},()=>({n:0,half:new Float64Array(48),day:new Float64Array(n),phase:[0,0,0],max:0})),phase:[0,0,0],conf:new Float64Array(20),on:new Uint8Array(n),slots:new Map()};
+ for(let i=0;i<R.length;i+=5){const d=R[i]-S.a;if(d<0||d>=n)continue;a.on[d]=1;const sl=R[i+1],s=R[i+2],c=R[i+3],k=R[i+4],m=sl*10+5;
+  if(S.sp<0||s===S.sp)a.conf[c]+=k;
+  if(c<S.conf)continue;
+  const h=Math.floor(sl/3),o=a.sp[s],p=slotPhase(m,R[i]);o.n+=k;o.half[h]+=k;o.day[d]+=k;o.phase[p]+=k;if(c>o.max)o.max=c;a.dayAll[d]+=k;
+  if(S.sp>=0&&s!==S.sp)continue;
+  a.day[d]+=k;a.half[h]+=k;a.grid[d*48+h]+=k;a.hour[d*24+Math.floor(sl/6)]+=k;a.phase[p]+=k;
+  if(!a.slots.has(d))a.slots.set(d,[]);a.slots.get(d).push([sl,s,k])}
+ const env=Object.values(D.env);
+ for(let d=0;d<n;d++)if(!a.on[d]&&env.some(v=>{for(let h=0;h<24;h++)if(v[(d+S.a)*24+h]!=null)return true}))a.on[d]=1;
+ a.rec=sum([...a.on]);a.total=sum([...a.day]);a.totalAll=sum([...a.dayAll]);
+ a.rank=a.sp.map((o,i)=>i).filter(i=>a.sp[i].n).sort((x,y)=>a.sp[y].n-a.sp[x].n);
+ a.sun=[0,1].map(j=>{const v=[];for(let d=S.a;d<=S.b;d++)if(D.sun[d])v.push(D.sun[d][j]);return v.length?mean(v):[360,1080][j]});
+ return a}
+const peakHalf=h=>{let b=0;h.forEach((v,i)=>{if(v>h[b])b=i});return b};
+const halfText=i=>time(i*30)+" to "+time(i*30+30);
+
+function svg(w,h,inner,label){return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(label)}">${inner}</svg>`}
+const T=(x,y,s,a="start",e="")=>`<text x="${x}" y="${y}" text-anchor="${a}" ${e}>${esc(s)}</text>`;
+const width=el=>Math.max(260,Math.floor(el.clientWidth));
+function ticks(lo,hi,k=4){const r=(hi-lo)||1,p=10**Math.floor(Math.log10(r/k)),s=[1,2,5,10].map(x=>x*p).find(x=>r/x<=k)||10*p,o=[];for(let v=Math.ceil(lo/s)*s;v<=hi+1e-9;v+=s)o.push(+v.toFixed(6));return o}
+function dateTicks(w){const k=Math.max(2,Math.min(8,Math.floor(w/85))),st=Math.max(1,Math.ceil(A.n/k)),o=[];for(let i=0;i<A.n;i+=st)if(i===0||A.n-1-i>st*.3||A.n<=k)o.push(i);return o}
+
+/* Shared time-series frame. vals may hold NaN for gaps. */
+function series(el,o){const w=width(el),h=o.h||190,L=o.left||42,B=22,W=w-L-6,H=h-B-8,lo=o.lo,hi=o.hi,X=i=>L+(i+.5)/A.n*W,Y=v=>8+H-(v-lo)/((hi-lo)||1)*H;let g="";
+ for(const t of ticks(lo,hi,o.k||4))g+=`<line x1="${L}" x2="${w-6}" y1="${Y(t)}" y2="${Y(t)}" stroke="#333B63"/>`+T(L-7,Y(t)+4,o.tick?o.tick(t):t.toLocaleString("en-US"),"end");
+ for(const i of dateTicks(W))g+=T(X(i),h-4,day(D.days[S.a+i]),i?"middle":"start");
+ g+=o.draw(X,Y,W/A.n,L,W);
+ if(o.tip){const bw=W/A.n;for(let i=0;i<A.n;i++)g+=`<rect class="hit" x="${L+i*bw}" y="8" width="${bw+.3}" height="${H}" fill="transparent" data-tip="${esc(o.tip(i))}"/>`}
+ el.innerHTML=svg(w,h,g,o.label)}
+const path=(v,X,Y)=>{let s="",pen=0;v.forEach((y,i)=>{if(!isFinite(y)){pen=0;return}s+=(pen?"L":"M")+X(i).toFixed(1)+" "+Y(y).toFixed(1);pen=1});return s};
+const line=(v,X,Y,c=GLOW)=>`<path d="${path(v,X,Y)}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`+v.map((y,i)=>isFinite(y)&&!isFinite(v[i-1])&&!isFinite(v[i+1])?`<circle cx="${X(i)}" cy="${Y(y)}" r="2.5" fill="${c}"/>`:"").join("");
+const roll=(v,k,min=3)=>v.map((_,i)=>{const s=v.slice(Math.max(0,i-k),i+k+1).filter(isFinite);return s.length>=min?med(s):NaN});
+const dayLabel=i=>dayY(D.days[S.a+i]);
+
+function clock(){
+ const el=$("clock"),z=520,c=z/2,r0=88,r1=205,mx=Math.max(...A.half)||1,ang=m=>(m/1440*360+180-90)*Math.PI/180;
+ const P=(r,m)=>[c+r*Math.cos(ang(m)),c+r*Math.sin(ang(m))].map(v=>v.toFixed(1)).join(" ");
+ const arc=(m0,m1,ri,ro)=>`M${P(ri,m0)}L${P(ro,m0)}A${ro} ${ro} 0 ${m1-m0>720?1:0} 1 ${P(ro,m1)}L${P(ri,m1)}A${ri} ${ri} 0 ${m1-m0>720?1:0} 0 ${P(ri,m0)}Z`;
+ const [up,dn]=A.sun,col=m=>Math.abs(m-up)<=60||Math.abs(m-dn)<=60?DUSK:m>up&&m<dn?DAY:NIGHT;let g="";
+ for(const f of [.5,1])g+=`<circle cx="${c}" cy="${c}" r="${r0+(r1-r0)*f}" fill="none" stroke="#333B63"/>`;
+ A.half.forEach((v,i)=>{const m=i*30,r=r0+(r1-r0)*v/mx;if(v)g+=`<path d="${arc(m+1.8,m+28.2,r0,Math.max(r0+1.5,r))}" fill="${col(m+15)}"/>`;
+  g+=`<path d="${arc(m,m+30,r0,r1)}" fill="transparent" data-tip="${esc(halfText(i)+"\n"+f1(v/Math.max(1,A.rec))+" detections a day\n"+pct(v/Math.max(1,A.total))+" of the total")}"/>`});
+ const segs=[[0,up-60,NIGHT],[up-60,up+60,DUSK],[up+60,dn-60,DAY],[dn-60,dn+60,DUSK],[dn+60,1440,NIGHT]];
+ for(const [x,y,k] of segs)if(y>x)g+=`<path d="${arc(x,y,r1+8,r1+13)}" fill="${k}"/>`;
+ for(const [m,s] of [[0,"Midnight"],[360,"6 am"],[720,"Noon"],[1080,"6 pm"]]){const [x,y]=P(r1+30,m).split(" ").map(Number);g+=T(m===360?x+14:m===1080?x-14:x,y+5,s,m===360?"end":m===1080?"start":"middle",'style="font-size:16px"')}
+ const pk=peakHalf(A.half);g+=T(c,c-14,"Busiest at","middle",'style="font-size:17px"')+T(c,c+20,A.total?time(pk*30):"No data","middle",'style="font:700 32px var(--serif);fill:var(--ink)"')+T(c,c+44,A.total?f1(A.half[pk]/Math.max(1,A.rec)*2)+" an hour":"","middle",'style="font-size:16px"');
+ el.innerHTML=svg(z,z,g,"Detections around the 24-hour clock, midnight at the bottom and noon at the top")}
+
+function hero(){
+ const n=A.rank.length,who=S.sp>=0?D.species[S.sp]:null,pk=peakHalf(A.half);let best=0;A.day.forEach((v,i)=>{if(v>A.day[best])best=i});
+ $("title").textContent=D.name||"Bird station";document.title=D.name||"Bird station";
+ $("sub").textContent=`${dayY(D.days[S.a])} to ${dayY(D.days[S.b])}, recorded by a BirdWeather PUC`;
+ if(!A.total){$("headline").textContent="Nothing detected with these filters";$("facts").innerHTML="";return}
+ const near=A.phase[1]/A.total;
+ $("headline").textContent=who?`${who.c} called most around ${time(pk*30)}`:`${f0(A.total)} detections from ${n} species`;
+ const o=who&&A.sp[S.sp],F=who?[["Detections",f0(A.total)],["Share of all detections",pct(A.total/A.totalAll)],["Days heard",`${[...o.day].filter(Boolean).length} of ${A.rec}`],["Busiest day",`${day(D.days[S.a+best])} (${f0(A.day[best])})`],["First heard",day(D.days[S.a+o.day.findIndex(Boolean)])],["Last heard",day(D.days[S.a+o.day.findLastIndex(Boolean)])]]
+  :[["Most detected",D.species[A.rank[0]].c],["Typical day",f0(med([...A.day].filter((_,i)=>A.on[i])))+" detections"],["Busiest day",`${day(D.days[S.a+best])} (${f0(A.day[best])})`],["Near sunrise or sunset",pct(near)+" of calls"],["At night",pct(A.phase[0]/A.total)+" of calls"],["Days recorded",`${A.rec} of ${A.n}`]];
+ $("facts").innerHTML=F.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}
+
+function heat(){
+ const c=$("heat"),w=width(c),h=w<600?300:420,L=54,B=24,W=w-L-4,H=h-B-4,q=devicePixelRatio||1;c.width=w*q;c.height=h*q;c.style.height=h+"px";const x=c.getContext("2d");x.scale(q,q);x.font='13px "Alegreya Sans",sans-serif';
+ const cols=Math.min(A.n,Math.floor(W/2)),bw=W/cols,per=A.n/cols,Y=m=>4+H-m/1440*H,v=[],on=[];
+ for(let i=0;i<cols;i++){const a=Math.floor(i*per),b=Math.max(a+1,Math.floor((i+1)*per));let r=0;for(let d=a;d<b;d++)r+=A.on[d];on.push(r);for(let k=0;k<48;k++){let s=0;for(let d=a;d<b;d++)s+=A.grid[d*48+k];v.push(r?s/r:0)}}
+ const top=Math.log1p(quant(v.filter(Boolean),.99)||1);
+ for(let i=0;i<cols;i++){const px=L+i*bw,sn=D.sun[S.a+Math.floor(i*per)];
+  if(!on[i]){x.fillStyle="#262D52";x.fillRect(px,4,bw+.3,H);continue}
+  x.fillStyle="#12162D";x.fillRect(px,4,bw+.3,H);if(sn){x.fillStyle="#222950";x.fillRect(px,Y(sn[1]),bw+.3,Y(sn[0])-Y(sn[1]))}
+  const gap=bw>6?1:0;for(let k=0;k<48;k++){const z=v[i*48+k];if(z){x.fillStyle=ramp(Math.log1p(z)/top);x.fillRect(px,Y(k*30+30)+(gap?.5:0),bw-gap+(gap?0:.3),H/48-(gap?.5:0)+(gap?0:.3))}}}
+ x.save();x.beginPath();for(let i=0;i<cols;i++)if(!on[i])x.rect(L+i*bw,4,bw+.3,H);x.clip();x.strokeStyle="#4A5180";x.lineWidth=1.5;for(let k=-H;k<W;k+=8){x.beginPath();x.moveTo(L+k,4+H);x.lineTo(L+k+H,4);x.stroke()}x.restore();
+ x.strokeStyle="#EFECF7";x.lineWidth=1.5;for(const j of [0,1]){x.beginPath();let pen=0;for(let i=0;i<cols;i++){const s=D.sun[S.a+Math.floor(i*per)];if(!s){pen=0;continue}x[pen?"lineTo":"moveTo"](L+(i+.5)*bw,Y(s[j]));pen=1}x.stroke()}
+ x.fillStyle="#B4B8D6";x.textAlign="right";for(const [m,s] of [[0,"12 am"],[360,"6 am"],[720,"Noon"],[1080,"6 pm"],[1440,"12 am"]])x.fillText(s,L-7,Math.max(14,Y(m)+(m?4:0)));
+ for(const i of dateTicks(W)){x.textAlign=i?"center":"left";x.fillText(day(D.days[S.a+i]),L+(i+(i?.5:0))/A.n*W,h-6)}
+ c.onpointermove=e=>{const r=c.getBoundingClientRect(),d=Math.floor((e.clientX-r.left-L)/W*A.n),k=Math.floor((1-(e.clientY-r.top-4)/H)*48);if(d<0||d>=A.n||k<0||k>47)return hide();show(e,`${dayLabel(d)}\n${halfText(k)}\n${A.on[d]?f0(A.grid[d*48+k])+" detections":"No recording"}`)};c.onpointerleave=hide}
+
+const verify=o=>o.n<3||o.max<14;
+function list(){
+ const show=S.all?A.rank:A.rank.slice(0,12),mx=A.rank.length?A.sp[A.rank[0]].n:1;
+ $("list").innerHTML=show.map(i=>{const o=A.sp[i],s=D.species[i],m=Math.max(...o.half),b=[...o.half].map((v,k)=>v?`<rect x="${k*3}" y="${24-22*v/m}" width="2.2" height="${22*v/m}" fill="${GLOW}"/>`:"").join("");
+  return `<button class="sp" data-sp="${i}" aria-pressed="${S.sp===i}"><span><span class="n">${esc(s.c)}</span><em>${esc(s.s)}</em> ${verify(o)?'<span class="flag" title="Few or low-confidence detections">Check ID</span>':""}</span><span class="bw" title="${pct(o.n/A.totalAll)}"><span class="bar" style="display:block;width:${100*o.n/mx}%"></span><span class="soft">${pct(o.n/A.totalAll)}</span></span><span class="num c3">${f0(o.n)}</span><span class="num c4">${pct([...o.day].filter(Boolean).length/Math.max(1,A.rec))}</span><span class="num c5">${time(peakHalf(o.half)*30)}</span><span class="c6"><svg viewBox="0 0 144 25" aria-hidden="true"><line x1="0" x2="144" y1="24.5" y2="24.5" stroke="#333B63"/>${b}</svg></span></button>`}).join("")||"<p>No species match these filters.</p>";
+ const m=$("more");m.hidden=A.rank.length<=12;m.textContent=S.all?"Show top 12":`Show all ${A.rank.length} species`}
+
+function daily(){
+ const v=[...A.day].map((x,i)=>A.on[i]?x:NaN),base=v.map((_,i)=>{const s=v.slice(Math.max(0,i-10),i+11).filter(isFinite);return s.length>=7?med(s):NaN}),
+ spikes=v.map((x,i)=>{if(!isFinite(base[i]))return 0;const s=v.slice(Math.max(0,i-10),i+11).filter(isFinite),mad=med(s.map(y=>Math.abs(y-base[i])))*1.4826||1;return x-base[i]>10&&x>1.5*base[i]&&(x-base[i])/mad>3.5?x/Math.max(1,base[i]):0});
+ A.spikes=spikes.map((k,i)=>[k,i]).filter(x=>x[0]).sort((a,b)=>b[0]-a[0]);
+ const driver=i=>{let b=-1,e=0;A.rank.forEach(k=>{const o=A.sp[k],x=o.day[i]-o.n/Math.max(1,A.rec);if(x>e){e=x;b=k}});return b<0?"":D.species[b].c};A.driver=driver;
+ $("spikeText").textContent=A.spikes.length?`${A.spikes.length===1?"One day was":A.spikes.length+" days were"} far busier than the three weeks around ${A.spikes.length===1?"it":"them"}. `+A.spikes.slice(0,3).map(([k,i])=>`${day(D.days[S.a+i])} had ${f1(k)} times the usual count${S.sp<0&&driver(i)?", led by "+driver(i):""}.`).join(" "):"No day stood far above the three weeks around it. The line is the running median.";
+ series($("daily"),{h:230,lo:0,hi:Math.max(5,...v.filter(isFinite))*1.05,label:"Detections per day with running median",tip:i=>`${dayLabel(i)}\n${A.on[i]?f0(v[i])+" detections":"No recording"}${isFinite(base[i])?"\nTypical: "+f0(base[i]):""}`,
+  draw:(X,Y,bw)=>v.map((x,i)=>isFinite(x)&&x?`<rect x="${X(i)-Math.max(.6,bw/2-1)}" y="${Y(x)}" width="${Math.max(1.2,bw-2)}" height="${Y(0)-Y(x)}" rx="${Math.min(3,bw/4)}" fill="${spikes[i]?GLOW:"#59618F"}"/>`:"").join("")+line(base,X,Y,"#EFECF7")})
+  ;$("daily").insertAdjacentHTML("beforeend",`<div class="key"><span><i style="background:#59618F"></i>Detections</span><span><i style="background:${GLOW}"></i>Unusual day</span><span><i style="background:#EFECF7;height:3px;vertical-align:4px"></i>Running median</span></div>`)}
+
+function dawn(){
+ const ok=A.sp.map(o=>S.sp>=0||(o.n&&o.phase[0]/o.n<.3)),v=[];
+ for(let d=0;d<A.n;d++){const s=D.sun[S.a+d],m={};let r=NaN;if(s&&A.slots.has(d)){for(const [sl,k,c] of A.slots.get(d))if(ok[k])m[sl]=(m[sl]||0)+c;
+   for(let sl=Math.max(0,Math.floor((s[0]-120)/10));sl<=(s[0]+180)/10;sl++)if((m[sl]||0)>=3){r=sl*10+5-s[0];break}}v.push(r)}
+ const ok2=v.filter(isFinite),el=$("dawn");A.dawn=ok2.length>=5?med(ok2):NaN;
+ if(ok2.length<3){el.innerHTML="";$("dawnText").textContent=D.sun.some(Boolean)?"There are not enough mornings with three or more detections in ten minutes to show a pattern.":"Sunrise times are not available for this station.";return}
+ const m=med(ok2);$("dawnText").textContent=`Each dot is the first ten minutes with three or more detections${S.sp<0?" from species that mostly call by day":""}. Half of mornings began ${Math.abs(m)<5?"within a few minutes of sunrise":`${Math.round(Math.abs(m))} minutes or more ${m<0?"before":"after"} sunrise`}.`;
+ const lo=Math.min(-30,...ok2)-5,hi=Math.max(30,...ok2)+5;
+ series(el,{h:220,left:92,lo,hi,label:"Start of morning calling relative to sunrise",tick:t=>t===0?"Sunrise":Math.abs(t)+(t<0?" min before":" min after"),tip:i=>`${dayLabel(i)}\n${isFinite(v[i])?`Started about ${time(v[i]+D.sun[S.a+i][0])}\nSunrise ${time(D.sun[S.a+i][0])}`:"No clear start"}`,
+  draw:(X,Y,b,L,W)=>`<line x1="${L}" x2="${L+W}" y1="${Y(0)}" y2="${Y(0)}" stroke="${DUSK}" stroke-width="2"/>`+v.map((y,i)=>isFinite(y)?`<circle cx="${X(i)}" cy="${Y(y)}" r="${Math.max(2,Math.min(4,b/2))}" fill="${GLOW}" opacity=".75"/>`:"").join("")+line(roll(v,5),X,Y,"#EFECF7")})}
+
+function weeks(){
+ const el=$("weeks"),nw=Math.ceil(A.n/7),top=A.rank.slice(0,20),L=165,w=Math.max(width(el),L+nw*7),cw=(w-L-4)/nw,rh=24;let g="";
+ top.forEach((k,r)=>{const o=A.sp[k],v=Array(nw).fill(0),e=Array(nw).fill(0);o.day.forEach((x,d)=>{v[Math.floor(d/7)]+=x;e[Math.floor(d/7)]+=A.on[d]});const m=v.map((x,i)=>e[i]?x/e[i]:NaN),mx=Math.max(...m.filter(isFinite));
+  g+=T(L-8,r*rh+16,D.species[k].c.length>24?D.species[k].c.slice(0,23)+"…":D.species[k].c,"end",'style="fill:var(--ink);font-size:14px"');
+  m.forEach((x,i)=>{g+=`<rect x="${L+i*cw}" y="${r*rh+2}" width="${Math.max(1,cw-2)}" height="${rh-4}" rx="2" fill="${!isFinite(x)?"transparent":x?ramp(.08+.92*x/mx):"#1E2445"}" data-tip="${esc(`${D.species[k].c}\nWeek of ${dayLabel(i*7)}\n${isFinite(x)?f1(x)+" detections a day":"No recording"}`)}"/>`})});
+ const h=top.length*rh+22,st=Math.max(1,Math.ceil(nw/Math.max(2,Math.floor((w-L)/75))));for(let i=0;i<nw;i+=st)if(!i||(nw-i)*cw>30)g+=T(L+i*cw,h-3,day(D.days[S.a+i*7]));
+ el.innerHTML=`<div style="width:${w}px">${svg(w,h,g,"Weekly presence of the 20 most detected species")}</div>`}
+
+function community(){
+ const rich=[],eff=[],acc=[],seen=new Set();
+ for(let d=0;d<A.n;d++){let n=0,H=0;const t=A.dayAll[d];A.sp.forEach((o,k)=>{const x=o.day[d];if(x){n++;seen.add(k);const p=x/t;H-=p*Math.log(p)}});rich.push(A.on[d]?n:NaN);eff.push(A.on[d]&&t>=20?Math.exp(H):NaN);acc.push(seen.size)}
+ const one=(id,v,lab,unit,f)=>series($(id),{h:180,left:34,lo:0,hi:Math.max(4,...v.filter(isFinite))*1.08,label:lab,tip:i=>`${dayLabel(i)}\n${isFinite(v[i])?f(v[i])+unit:"No recording or too few calls"}`,draw:(X,Y)=>line(v,X,Y)});
+ one("rich",rich,"Species heard each day"," species",f0);one("accum",acc,"Cumulative species count"," species so far",f0);one("shan",eff,"Effective number of species per day"," effective species",f1);
+ const el=$("confh"),w=width(el),h=180,mx=Math.max(...A.conf)||1,W=w-8,bw=W/20;let g="";A.conf.forEach((v,i)=>{const H=(h-30)*v/mx;g+=`<rect x="${4+i*bw}" y="${h-22-H}" width="${bw-2}" height="${H}" rx="${H>3?2:0}" fill="${i>=S.conf?GLOW:"#59618F"}"/><rect x="${4+i*bw}" y="0" width="${bw}" height="${h-22}" fill="transparent" data-tip="${i*5}% to ${i*5+5}% confidence\n${f0(v)} detections"/>`});
+ g+=`<line x1="4" x2="${w-4}" y1="${h-22}" y2="${h-22}" stroke="#59618F"/>`;for(const t of [0,25,50,75,100])g+=T(4+t/100*W,h-4,t+"%",t?t===100?"end":"middle":"start");el.innerHTML=svg(w,h,g,"Detections by confidence");
+ const chk=A.rank.filter(i=>verify(A.sp[i]));$("confn").textContent=chk.length?`Worth listening to before you trust them, because they have under three detections or never reached 70% confidence: ${chk.slice(0,8).map(i=>D.species[i].c).join(", ")}${chk.length>8?`, and ${chk.length-8} more`:""}.`:"Every species has at least three detections and one at 70% confidence or higher."}
+
+function response(vals){
+ const pts=[];for(let d=0;d<A.n;d++)if(A.on[d])for(let h=0;h<24;h++){const x=vals[(S.a+d)*24+h];if(x==null)continue;let s=0,n=0;for(let e=Math.max(0,d-10);e<=Math.min(A.n-1,d+10);e++)if(A.on[e]&&e!==d){s+=A.hour[e*24+h];n++}if(n>=5&&s/n>=1)pts.push([x,A.hour[d*24+h]/(s/n),d])}
+ if(pts.length<100)return null;const xs=pts.map(p=>p[0]),q=[.2,.4,.6,.8].map(k=>quant(xs,k)),B=[[],[],[],[],[]];if(new Set(q).size<4)return null;
+ for(const p of pts)B[q.filter(k=>p[0]>k).length].push(p);
+ return B.map(b=>{const m={};for(const p of b)(m[p[2]]=m[p[2]]||[]).push(p[1]);const dm=Object.values(m).map(mean),u=mean(dm);return {x:med(b.map(p=>p[0])),lo:Math.min(...b.map(p=>p[0])),hi:Math.max(...b.map(p=>p[0])),y:u,n:dm.length,se:dm.length>4?Math.sqrt(sum(dm.map(v=>(v-u)**2))/(dm.length-1)/dm.length):NaN}})}
+
+function env(){
+ const keys=Object.keys(ENV).filter(k=>D.env[k]);$("envs").hidden=!keys.length;A.resp=[];
+ $("env").innerHTML=keys.map(k=>`<div class="env"><h3>${ENV[k][0]}</h3><div id="e_${k}"></div><div id="r_${k}"></div></div>`).join("");
+ for(const k of keys){const F=k==="temperature"&&S.unit==="°F",raw=D.env[k],vals=F?raw.map(v=>v==null?null:v*1.8+32):raw,u=k==="temperature"?S.unit:ENV[k][1],f=v=>(Math.abs(v)>=100?f0(v):f1(v))+u,M=[],LO=[],HI=[];
+  for(let d=0;d<A.n;d++){const v=vals.slice((S.a+d)*24,(S.a+d)*24+24).filter(x=>x!=null);M.push(mean(v));LO.push(v.length?Math.min(...v):NaN);HI.push(v.length?Math.max(...v):NaN)}
+  const a=LO.filter(isFinite),b=HI.filter(isFinite),el=$("e_"+k);if(!a.length){el.innerHTML='<p class="note">No readings in these dates.</p>';continue}
+  const pad=(Math.max(...b)-Math.min(...a))*.05||1;
+  series(el,{h:150,k:3,left:56,lo:Math.min(...a)-(k==="light"?0:pad),hi:Math.max(...b)+pad,label:ENV[k][0]+" by day",tip:i=>`${dayLabel(i)}\n${isFinite(M[i])?`Average ${f(M[i])}\n${f(LO[i])} to ${f(HI[i])}`:"No readings"}`,
+   draw:(X,Y,w)=>M.map((m,i)=>isFinite(m)?`<rect x="${X(i)-w/2}" y="${Y(HI[i])}" width="${w+.3}" height="${Math.max(1,Y(LO[i])-Y(HI[i]))}" fill="#3A426F"/>`:"").join("")+line(M,X,Y)});
+  const r=response(vals),el2=$("r_"+k);if(!r||!r.every(p=>isFinite(p.se))){el2.innerHTML='<p class="note">Not enough varied readings to compare activity.</p>';continue}
+  A.resp.push([k,r,f]);const w=width(el2),h=150,L=34,W=w-L-10,top=Math.max(2,...r.map(p=>p.y+p.se))*1.05,X=i=>L+(i+.5)/5*W,Y=v=>8+(h-32)*(1-v/top);let g="";
+  for(const t of ticks(0,top,3))g+=`<line x1="${L}" x2="${w-8}" y1="${Y(t)}" y2="${Y(t)}" stroke="${t===1?"#8A90B8":"#333B63"}"/>`+T(L-7,Y(t)+4,f1(t),"end");
+  if(!ticks(0,top,3).includes(1))g+=`<line x1="${L}" x2="${w-8}" y1="${Y(1)}" y2="${Y(1)}" stroke="#8A90B8"/>`;
+  g+=`<path d="${r.map((p,i)=>(i?"L":"M")+X(i)+" "+Y(p.y)).join("")}" fill="none" stroke="${GLOW}" stroke-width="2"/>`;
+  r.forEach((p,i)=>{g+=`<line x1="${X(i)}" x2="${X(i)}" y1="${Y(p.y-p.se)}" y2="${Y(p.y+p.se)}" stroke="${GLOW}" stroke-width="2"/><circle cx="${X(i)}" cy="${Y(p.y)}" r="5" fill="${GLOW}" stroke="#161B36" stroke-width="2"/><rect x="${X(i)-W/10}" y="0" width="${W/5}" height="${h}" fill="transparent" data-tip="${esc(`${f(p.lo)} to ${f(p.hi)}\n${p.y.toFixed(2)} times normal activity\n${p.n} days`)}"/>`;if(i%2===0)g+=T(X(i),h-4,f(p.x),"middle")});
+  el2.innerHTML=svg(w,h,g,"Relative bird activity by "+ENV[k][0])}}
+
+function find(){
+ const o=[],nm=i=>D.species[i].c;if(!A.total){$("find").innerHTML="";return}
+ if(S.sp<0){const k=Math.min(3,A.rank.length),t=sum(A.rank.slice(0,k).map(i=>A.sp[i].n))/A.totalAll;o.push(`${A.rank.slice(0,k).map(nm).join(", ")} made up ${pct(t)} of all detections.`);
+  const nt=A.rank.filter(i=>A.sp[i].n>=20&&A.sp[i].phase[0]/A.sp[i].n>.5);if(nt.length)o.push(`Mostly heard at night: ${nt.slice(0,5).map(nm).join(", ")}.`);
+  const nw=A.rank.filter(i=>{const f=A.sp[i].day.findIndex(Boolean);return A.n>=30&&f>=A.n-14&&!verify(A.sp[i])});if(nw.length)o.push(`First heard in the last two weeks: ${nw.slice(0,5).map(nm).join(", ")}.`);
+  const gone=A.rank.filter(i=>{const l=A.sp[i].day.findLastIndex(Boolean);return A.n>=45&&A.sp[i].n>=50&&l<A.n-21});if(gone.length)o.push(`Regulars not heard for three weeks or more: ${gone.slice(0,5).map(nm).join(", ")}.`);
+  const day1=A.rank.filter(i=>[...A.sp[i].day].filter(Boolean).length===1).length;if(day1)o.push(`${day1===1?"One species was":day1+" species were"} heard on a single day only.`)}
+ else{const s=A.sp[S.sp];o.push(`${pct(s.phase[1]/s.n)} of its calls came within an hour of sunrise or sunset, and ${pct(s.phase[0]/s.n)} at night.`)}
+ if(isFinite(A.dawn))o.push(`Morning calling usually starts ${Math.abs(A.dawn)<5?"right around sunrise":Math.round(Math.abs(A.dawn))+" minutes "+(A.dawn<0?"before":"after")+" sunrise"}.`);
+ const big=A.resp.map(([k,r,f])=>({k,f,a:r[0],b:r[4],z:Math.abs(r[4].y-r[0].y)/Math.hypot(r[0].se,r[4].se)})).filter(x=>x.z>3).sort((p,q)=>q.z-p.z).slice(0,2);
+ for(const x of big){const up=x.b.y>x.a.y;o.push(`Activity was ${up?"higher":"lower"} when ${ENV[x.k][0].replace(/^(?!CO)./,c=>c.toLowerCase())} was high: ${x.b.y.toFixed(2)} times normal above ${x.f(x.b.lo)}, against ${x.a.y.toFixed(2)} below ${x.f(x.a.hi)}.${x.k==="sound"&&!up?" Noise may be masking calls.":""}`)}
+ const off=A.n-A.rec;if(off)o.push(`The unit has no data for ${off} of ${A.n} days. Averages leave those days out.`);
+ $("find").innerHTML=o.map(t=>`<li>${esc(t)}</li>`).join("")}
+
+function draw(){A=compute();hero();clock();heat();list();daily();dawn();weeks();community();env();find();
+ $("foot").innerHTML=`Updated ${esc(new Date(D.updated).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"}))}. Species identified automatically by BirdWeather. Station location is not shown. Dashboard version ${esc(D.version)}.`}
+
+const tip=$("tip");function show(e,t){tip.textContent=t;tip.hidden=false;const r=tip.getBoundingClientRect();tip.style.left=Math.max(6,Math.min(innerWidth-r.width-6,e.clientX+14))+"px";tip.style.top=(e.clientY-r.height-14<6?e.clientY+18:e.clientY-r.height-14)+"px"}
+function hide(){tip.hidden=true}
+for(const ev of ["pointermove","pointerdown"])document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest("[data-tip]");if(t)show(e,t.dataset.tip);else if(e.target.id!=="heat")hide()});
+document.addEventListener("scroll",hide,{passive:true});
+
+function range(){const v=$("range").value;$("custom").hidden=v!=="c";if(v==="c"){const a=D.days.indexOf($("from").value),b=D.days.indexOf($("to").value);if(a<0||b<0)return;S.a=Math.min(a,b);S.b=Math.max(a,b)}else{S.b=N-1;S.a=+v?Math.max(0,N-+v):0}draw()}
+function setSp(i){S.sp=i;$("species").value=i;draw()}
+function start(d){
+ D=d;N=D.days.length;if(!N){$("msg").innerHTML="<h1>No detections yet</h1><p>The page is working, but no station data has been saved. In your GitHub repository, open Actions, then Update dashboard, and check the latest run for an error.</p>";return}
+ $("msg").hidden=true;$("app").hidden=false;if(D.simulated)$("simbar").innerHTML='<div class="sim">Preview with simulated data, not your station</div>';
+ S.b=N-1;const tot=D.species.map(()=>0);for(let i=0;i<D.rows.length;i+=5)tot[D.rows[i+2]]+=D.rows[i+4];
+ $("species").innerHTML='<option value="-1">All species</option>'+D.species.map((s,i)=>[s.c,i]).sort((a,b)=>a[0].localeCompare(b[0])).map(([c,i])=>`<option value="${i}">${esc(c)}</option>`).join("");
+ for(const i of ["from","to"]){$(i).min=D.days[0];$(i).max=D.days[N-1];$(i).onchange=range}$("from").value=D.days[0];$("to").value=D.days[N-1];
+ $("range").onchange=range;$("species").onchange=e=>setSp(+e.target.value);$("conf").onchange=e=>{S.conf=+e.target.value;draw()};$("unit").onchange=e=>{S.unit=e.target.value;draw()};
+ $("list").onclick=e=>{const b=e.target.closest("[data-sp]");if(!b)return;const i=+b.dataset.sp;setSp(S.sp===i?-1:i);$("main").scrollIntoView()};
+ $("more").onclick=()=>{S.all=!S.all;list()};
+ $("csv").onclick=()=>{const q=s=>'"'+String(s).replace(/"/g,'""')+'"',L=[["common_name","scientific_name","detections","share","days_heard","days_recorded","peak_time","night_share","first_heard","last_heard","check_id"].join(",")];A.rank.forEach(i=>{const o=A.sp[i],s=D.species[i];L.push([q(s.c),q(s.s),o.n,(o.n/A.totalAll).toFixed(4),[...o.day].filter(Boolean).length,A.rec,q(time(peakHalf(o.half)*30)),(o.phase[0]/o.n).toFixed(3),D.days[S.a+o.day.findIndex(Boolean)],D.days[S.a+o.day.findLastIndex(Boolean)],verify(o)].join(","))});const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([L.join("\n")],{type:"text/csv"}));a.download="species.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+ let w=innerWidth,t;addEventListener("resize",()=>{if(innerWidth===w)return;w=innerWidth;clearTimeout(t);t=setTimeout(draw,150)});
+ draw();if(document.fonts)document.fonts.ready.then(heat)}
+if(window.PREVIEW)start(window.PREVIEW);
+else fetch("data.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(start).catch(()=>{$("msg").innerHTML="<h1>Station data did not load</h1><p>Refresh the page. If it still fails, open Actions in your GitHub repository and check the latest Update dashboard run.</p>"});
+</script>
+</body>
+</html>
