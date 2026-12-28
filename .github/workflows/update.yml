@@ -1,0 +1,49 @@
+# BirdWeather PUC dashboard - scheduled update and publish. Version 1.0
+name: Update dashboard
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours, UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, update.py, .github/workflows/update.yml]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: dashboard
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch from BirdWeather and build
+        env:
+          BIRDWEATHER_TOKEN: ${{ secrets.BIRDWEATHER_TOKEN }}
+          STATION_NAME: ${{ vars.STATION_NAME }}
+          STATION_TZ: ${{ vars.STATION_TZ }}
+          START_DATE: ${{ vars.START_DATE }}
+          HIDE_SPECIES: ${{ vars.HIDE_SPECIES }}
+        run: python update.py
+      - name: Save data to the repository
+        run: |
+          git config user.name "dashboard-bot"
+          git config user.email "dashboard-bot@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Update station data"
+          git pull --rebase
+          git push
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
