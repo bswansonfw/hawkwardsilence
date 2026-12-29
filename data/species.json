@@ -44,6 +44,11 @@
 "g": "avian",
 "s": "Anas platyrhynchos"
 },
+"131": {
+"c": "Hairy Woodpecker",
+"g": "avian",
+"s": "Dryobates villosus"
+},
 "134": {
 "c": "House Finch",
 "g": "avian",
@@ -278,6 +283,11 @@
 "c": "Nuttall's Woodpecker",
 "g": "avian",
 "s": "Dryobates nuttallii"
+},
+"582": {
+"c": "Least Sandpiper",
+"g": "avian",
+"s": "Calidris minutilla"
 },
 "583": {
 "c": "Hermit Thrush",
