@@ -79,6 +79,11 @@
 "g": "avian",
 "s": "Sitta canadensis"
 },
+"168": {
+"c": "White-breasted Nuthatch",
+"g": "avian",
+"s": "Sitta carolinensis"
+},
 "169": {
 "c": "Herring Gull",
 "g": "avian",
@@ -148,6 +153,11 @@
 "c": "California Scrub-Jay",
 "g": "avian",
 "s": "Aphelocoma californica"
+},
+"212": {
+"c": "California Towhee",
+"g": "avian",
+"s": "Melozone crissalis"
 },
 "24": {
 "c": "Downy Woodpecker",
